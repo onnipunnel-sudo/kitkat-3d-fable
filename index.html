@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KitKat — Have a Break</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E2231A;--deep:#B5121B;--choc:#4a2410;--milk:#7b3f1d;--cream:#fff6ec}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,sans-serif;background:var(--cream);color:#2b1408;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;
+  padding:18px 6%;z-index:50;backdrop-filter:blur(10px);background:rgba(226,35,26,.85);transition:.3s}
+.logo{ /* LOGO: replace with <img src="kitkat-logo.svg"> if licensed */
+  background:#fff;color:var(--red);font-weight:900;font-size:1.5rem;padding:4px 18px;
+  border-radius:50%/60%;letter-spacing:-1px;transform:rotate(-4deg)}
+nav ul{display:flex;gap:30px;list-style:none}
+nav a{color:#fff;text-decoration:none;font-weight:600;position:relative}
+nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:#fff;transition:.3s}
+nav a:hover::after{width:100%}
+
+/* HERO */
+#hero{height:100vh;position:relative;background:radial-gradient(circle at 70% 50%,#ff3b30,var(--red) 40%,var(--deep));
+  overflow:hidden;display:flex;align-items:center;padding:0 6%}
+#scene{position:absolute;inset:0}
+.hero-text{position:relative;z-index:2;color:#fff;max-width:520px;pointer-events:none}
+.hero-text h1{font-size:clamp(3rem,7vw,6rem);font-weight:900;line-height:.95}
+.hero-text p{font-size:1.2rem;margin:20px 0 30px;opacity:.9}
+.btn{pointer-events:auto;display:inline-block;background:#fff;color:var(--red);padding:14px 34px;border-radius:40px;
+  font-weight:800;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:.3s}
+.btn:hover{transform:translateY(-4px) scale(1.05)}
+.hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);color:#fff;opacity:.8;z-index:2;
+  animation:bob 2s infinite}
+@keyframes bob{50%{transform:translate(-50%,10px)}}
+
+/* SECTIONS */
+section{padding:120px 6%}
+h2{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:900;color:var(--red);margin-bottom:20px}
+.sub{max-width:640px;font-size:1.1rem;opacity:.8;margin-bottom:60px}
+
+/* STATS */
+#break{background:var(--choc);color:#fff}
+#break h2{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px}
+.stat{background:linear-gradient(145deg,#5a2d14,#3a1a0a);border-radius:24px;padding:40px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.08),0 20px 40px rgba(0,0,0,.3)}
+.stat b{font-size:3.5rem;font-weight:900;color:#ffb38a;display:block}
+
+/* FLAVOUR CARDS */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px;perspective:1200px}
+.card{height:380px;border-radius:28px;padding:30px;color:#fff;transform-style:preserve-3d;
+  transition:transform .15s;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.25);cursor:pointer}
+.card h3{font-size:1.6rem;font-weight:800;transform:translateZ(60px)}
+.card p{transform:translateZ(40px);opacity:.9}
+.cssbar{position:absolute;bottom:40px;left:50%;width:180px;height:120px;display:flex;gap:6px;
+  transform:translateX(-50%) translateZ(90px) rotateX(55deg) rotateZ(-20deg);transform-style:preserve-3d}
+.cssbar i{flex:1;border-radius:6px;background:linear-gradient(90deg,var(--c1),var(--c2) 50%,var(--c1));
+  box-shadow:0 8px 0 var(--c3),0 20px 25px rgba(0,0,0,.4)}
+.milk{background:linear-gradient(160deg,#E2231A,#9d0f15);--c1:#6b3416;--c2:#8d4a24;--c3:#3d1b08}
+.dark{background:linear-gradient(160deg,#2b1408,#000);--c1:#2d140a;--c2:#4a2414;--c3:#150804}
+.white{background:linear-gradient(160deg,#d9b48f,#8a6040);--c1:#f3e6d2;--c2:#fffaf2;--c3:#c9b39a}
+.matcha{background:linear-gradient(160deg,#4f8a3a,#1f4a1a);--c1:#93b86a;--c2:#b8d68f;--c3:#5d7d3b}
+.chunky{background:linear-gradient(160deg,#ff6a2b,#c4161c);--c1:#6b3416;--c2:#94522a;--c3:#3d1b08}
+.chunky .cssbar{width:90px}
+
+/* TIMELINE */
+#history{background:#fff}
+.timeline{position:relative;max-width:900px;margin:auto}
+.timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;background:var(--red);transform:translateX(-50%)}
+.event{width:45%;padding:30px;background:var(
+--cream);border-radius:20px;position:relative;box-shadow:0 15px 35px rgba(0,0,0,.12);margin-bottom:50px}
+.event:nth-child(odd){margin-left:auto}
+.event span{color:var(--red);font-weight:900;font-size:1.8rem}
+
+/* JAPAN */
+#japan{background:var(--deep);color:#fff}
+#japan h2{color:#fff}
+.jp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px}
+.jp div{background:rgba(255,255,255,.12);border-radius:20px;padding:30px;text-align:center;font-weight:600}
+.jp em{display:block;font-size:2.5rem;font-style:normal}
+
+/* MARQUEE */
+.marquee{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding:24px 0;font-size:2.5rem;font-weight:900}
+.marquee div{display:inline-block;animation:scroll 18s linear infinite}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* FOOTER */
+footer{background:var(--choc);color:#fff;padding:60px 6%;text-align:center}
+footer small{display:block;margin-top:20px;opacity:.6}
+@media(max-width:700px){nav ul{display:none}.event{width:100%}.timeline::before{left:10px}}
+</style>
+</head>
+<body>
+<nav><div class="logo">KitKat</div>
+<ul><li><a href="#break">Break</a></li><li><a href="#flavours">Flavours</a></li><li><a href="#history">History</a></li><li><a href="#japan">Japan</a></li></ul></nav>
+<section id="hero"><canvas id="scene"></canvas>
+<div class="hero-text">
+<h1>Have a Break,<br>Have a KitKat.</h1>
+<p>Four crisp wafer fingers wrapped in smooth chocolate. Snap one off, breathe out, and let the day wait thirty seconds.</p>
+<a class="btn" href="#flavours">Explore the flavours</a>
+</div>
+<div class="hint">↓ scroll to snap</div>
+</section>
+
+<section id="break">
+<h2>The break, by the numbers</h2>
+<p class="sub">A wafer bar invented in a York factory in the 1930s somehow became one of the most shared snacks on the planet. Here is the scale of the snap.</p>
+<div class="stats">
+<div class="stat"><b>1935</b>Year the four-finger wafer crisp first went on sale in the United Kingdom.</div>
+<div class="stat"><b>300+</b>Limited-edition and regional flavours released across Japan alone.</div>
+<div class="stat"><b>80+</b>Countries where a version of the bar is sold today.</div>
+<div class="stat"><b>2</b>Seconds, roughly, between picking it up and the first snap.</div>
+</div>
+</section>
+
+<section id="flavours">
+<h2>Pick your finger</h2>
+<p class="sub">Five favourites, rendered in pure CSS. Move your cursor across a card and it tilts with you.</p>
+<div class="cards">
+<div class="card milk"><h3>Milk Chocolate</h3><p>The original. Crisp wafer, classic creamy milk chocolate, four fingers of nothing-to-prove.</p><div class="cssbar"><i></i><i></i><i></i><i></i></div></div>
+<div class="card dark"><h3>Dark 70%</h3><p>Deeper, drier, a little bitter at the edges. For the break that needs a strong coffee beside it.</p><div class="cssbar"><i></i><i></i><i></i><i></i></div></div>
+<div class="card white"><h3>White Chocolate</h3><p>Sweet, buttery and pale as sand. Divisive in every office kitchen, and that is the point.</p><div class="cssbar"><i></i><i></i><i></i><i></i></div></div>
+<div class="card matcha"><h3>Matcha Green Tea</h3><p>Stone-ground tea powder folded into white chocolate. Grassy, faintly bitter, wildly popular.</p><div class="cssbar"><i></i><i></i><i></i><i></i></div></div>
+<div class="card chunky"><h3>Chunky</h3><p>One thick finger instead of four. No sharing, no snapping, no negotiation.</p><div class="cssbar"><i></i></div></div>
+</div>
+</section>
+
+<section id="history">
+<h2>A short history of the snap</h2>
+<p class="sub">From a suggestion box in a York chocolate factory to a global shorthand for taking five.</p>
+<div class="timeline">
+<div class="event"><span>1935</span><p>A four-finger wafer crisp launches in London and the South East, sold as the snack a worker can take in his lunch box.</p></div>
+<div class="event"><span>1937</span><p>The bar takes the shorter name it still carries today, and the red wrapper starts to become familiar on shop counters.</p></div>
+<div class="event"><span>1945</span><p>Post-war milk shortages end and the bar returns to milk chocolate after years in a plain blue wartime wrapper.</p></div>
+<div class="event"><span>1958</span><p>The break line arrives in advertising and never really leaves. Six words do the work of a thousand posters.</p></div>
+<div class="event"><span>1973</span><p>Production spreads well beyond Britain, with factories and licences carrying the wafer into new markets.</p></div>
+<div class="event"><span>1996</span><p>The single thick-finger Chunky bar lands and immediately splits the room between loyalists and converts.</p></div>
+<div class="event"><span>2000s</span><p>Japan turns the bar into a collector's hobby, with seasonal and prefecture-only editions released by the dozen.</p></div>
+<div class="event"><span>Today</span><p>Sustainably sourced cocoa programmes and recyclable paper wrappers reshape what the break looks like next.</p></div>
+</div>
+</section>
+
+<section id="japan">
+<h2>Japan's flavour laboratory</h2>
+<p class="sub">Nowhere else treats a wafer bar like a seasonal menu. These are a few of the regional and limited editions that collectors hunt down.</p>
+<div class="jp">
+<div><em>🍵</em>Uji Matcha</div><div><em>🍠</em>Baked Sweet Potato</div><div><em>🍶</em>Sake</div><div><em>🌸</em>Sakura Mochi</div><div><em>🍋</em>Setouchi Lemon</div><div><em>🍮</em>Purin Custard</div><div><em>🫘</em>Red Bean Sandwich</div><div><em>🍓</em>Hokkaido Strawberry</div><div><em>🧂</em>Shio Salt Caramel</div><div><em>🍈</em>Yubari Melon</div><div><em>🍫</em>Otona no Amasa</div><div><em>🫖</em>Hojicha Roasted Tea</div>
+</div>
+</section>
+
+<div class="marquee"><div>SNAP · BREATHE · BREAK · REPEAT · SNAP · BREATHE · BREAK · REPEAT · SNAP · BREATHE · BREAK · REPEAT · SNAP · BREATHE · BREAK · REPEAT · </div></div>
+
+<footer>
+<div class="logo" style="display:inline-block">KitKat</div>
+<p style="margin-top:20px;opacity:.85">Have a break. Then have another one, because the first was mostly spent deciding which flavour.</p>
+<small>Fan-made concept site built for design practice. Not affiliated with, endorsed by or connected to Nestlé, Hershey or any rights holder. All product names, slogans and trade marks belong to their respective owners. No official logos or packaging artwork are used; all wordmarks here are plain styled text.</small>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+const canvas=document.querySelector("#scene");
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(38,window.innerWidth/window.innerHeight,0.1,100);
+camera.position.set(0,1.2,11);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.setSize(window.innerWidth,window.innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+scene.add(new THREE.HemisphereLight(0xfff1de,0x3b0c08,2.2));
+const keyLight=new THREE.DirectionalLight(0xffffff,4);keyLight.position.set(4,7,7);keyLight.castShadow=true;scene.add(keyLight);
+const rimLight=new THREE.PointLight(0xff8866,8,22);rimLight.position.set(-6,1,5);scene.add(rimLight);
+const bar=new THREE.Group();const fingers=new THREE.Group();bar.add(fingers);scene.add(bar);
+const chocolate=new THREE.MeshStandardMaterial({color:0x6f3218,roughness:0.28,metalness:0.04});
+const chocolateDark=new THREE.MeshStandardMaterial({color:0x3b160b,roughness:0.38});
+const wafer=new THREE.MeshStandardMaterial({color:0xe8b778,roughness:0.72});
+const cream=new THREE.MeshStandardMaterial({color:0xb87942,roughness:0.62});
+const fingerGeometry=new THREE.BoxGeometry(1.05,5.8,0.86,2,8,2);fingerGeometry.translate(0,0.05,0);
+const edgeGeometry=new THREE.BoxGeometry(0.96,0.16,0.75);
+const waferGeometry=new THREE.BoxGeometry(0.82,0.055,0.59);
+for(let i=0;i<4;i++){const finger=new THREE.Group();const x=(i-1.5)*1.15;
+const shell=new THREE.Mesh(fingerGeometry,chocolate);shell.castShadow=true;shell.receiveShadow=true;finger.add(shell);
+const crown=new THREE.Mesh(new THREE.BoxGeometry(0.83,5.25,0.16,2,8,1),chocolateDark);
+crown.position.z=0.46;crown.position.y=0.1;crown.scale.set(0.88,0.92,1);crown.castShadow=true;finger.add(crown);
+for(let y=-2.1;y<=2.1;y+=0.7){const ridge=new THREE.Mesh(edgeGeometry,chocolateDark);ridge.position.set(0,y,0.49);ridge.scale.set(0.88,0.32,0.25);finger.add(ridge);}
+for(let y=-2.48;y<=2.48;y+=0.22){const layer=new THREE.Mesh(waferGeometry,Math.round((y+2.48)/0.22)%2?wafer:cream);layer.position.set(0,y,-0.445);finger.add(layer);}
+finger.position.x=x;finger.rotation.z=(i-1.5)*0.012;fingers.add(finger);}
+const base=new THREE.Mesh(new THREE.BoxGeometry(4.65,5.45,0.18),chocolateDark);
+base.position.z=-0.49;base.position.y=0.05;base.castShadow=true;bar.add(base);
+bar.rotation.set(-0.18,-0.58,-0.12);bar.position.set(2.9,0,0);bar.scale.setScalar(0.92);
+const shadow=new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.ShadowMaterial({color:0x470000,opacity:0.25}));
+shadow.rotation.x=-Math.PI/2;shadow.position.set(2.8,-3.25,-0.5);shadow.receiveShadow=true;scene.add(shadow);
+const pointer={x:0,y:0};const targetRotation={x:bar.rotation.x,y:bar.rotation.y};
+window.addEventListener("pointermove",event=>{pointer.x=(event.clientX/window.innerWidth)*2-1;pointer.y=-(event.clientY/window.innerHeight)*2+1;targetRotation.y=-0.58+pointer.x*0.28;targetRotation.x=-0.18-pointer.y*0.18;});
+function placeBar(){const mobile=window.innerWidth<760;camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+if(mobile){bar.position.set(0.9,-1.8,0);bar.scale.setScalar(0.58);camera.position.z=12.5;}else{bar.position.set(2.9,0,0);bar.scale.setScalar(0.92);camera.position.z=11;}}
+window.addEventListener("resize",placeBar);placeBar();
+const clock=new THREE.Clock();
+function render(){requestAnimationFrame(render);const elapsed=clock.getElapsedTime();
+bar.rotation.x+=(targetRotation.x-bar.rotation.x)*0.045;bar.rotation.y+=(targetRotation.y-bar.rotation.y)*0.045;
+bar.rotation.z=-0.12+Math.sin(elapsed*0.75)*0.035;
+bar.position.y+=(Math.sin(elapsed*1.15)*0.08-bar.position.y*0.002)*0.018;
+renderer.render(scene,camera);}
+render();
+document.querySelectorAll(".card").forEach(card=>{
+card.addEventListener("pointermove",event=>{const rect=card.getBoundingClientRect();const x=(event.clientX-rect.left)/rect.width-0.5;const y=(event.clientY-rect.top)/rect.height-0.5;card.style.transform=`rotateY(${x*18}deg) rotateX(${-y*18}deg) translateY(-8px)`;});
+card.addEventListener("pointerleave",()=>{card.style.transform="rotateY(0deg) rotateX(0deg) translateY(0)";});});
+gsap.registerPlugin(ScrollTrigger);
+gsap.from(".hero-text > *",{y:45,opacity:0,duration:1,stagger:0.16,ease:"power3.out"});
+gsap.from(bar.rotation,{x:-1.4,y:-2.2,z:-0.8,duration:1.8,ease:"power4.out"});
+gsap.from(bar.scale,{x:0.1,y:0.1,z:0.1,duration:1.6,ease:"back.out(1.5)"});
+gsap.to(bar.rotation,{y:Math.PI*1.2,x:0.35,scrollTrigger:{trigger:"#hero",start:"top top",end:"bottom top",scrub:1.2}});
+gsap.to(bar.position,{y:-2.2,z:-3,scrollTrigger:{trigger:"#hero",start:"top top",end:"bottom top",scrub:1.2}});
+gsap.utils.toArray("section").forEach(section=>{const heading=section.querySelector("h2");const sub=section.querySelector(".sub");
+if(heading)gsap.from(heading,{y:55,opacity:0,duration:0.9,ease:"power3.out",scrollTrigger:{trigger:heading,start:"top 86%",once:true}});
+if(sub)gsap.from(sub,{y:35,opacity:0,duration:0.8,delay:0.08,ease:"power3.out",scrollTrigger:{trigger:sub,start:"top 88%",once:true}});});
+gsap.from(".stat",{y:70,opacity:0,scale:0.92,duration:0.8,stagger:0.12,ease:"back.out(1.3)",scrollTrigger:{trigger:".stats",start:"top 82%",once:true}});
+gsap.from(".card",{y:90,opacity:0,rotateX:16,duration:0.9,stagger:0.12,ease:"power3.out",scrollTrigger:{trigger:".cards",start:"top 82%",once:true}});
+gsap.utils.toArray(".event").forEach((event,index)=>{gsap.from(event,{x:index%2===0?80:-80,opacity:0,duration:0.85,ease:"power3.out",scrollTrigger:{trigger:event,start:"top 84%",once:true}});});
+gsap.from(".jp div",{y:55,opacity:0,scale:0.88,duration:0.65,stagger:0.06,ease:"back.out(1.5)",scrollTrigger:{trigger:".jp",start:"top 84%",once:true}});
+document.querySelectorAll(".stat b").forEach(counter=>{const original=counter.textContent.trim();
+const target=parseInt(original.replace(/\D/g,""),10);const suffix=original.replace(/[0-9,]/g,"");
+const value={number:0};counter.textContent=`0${suffix}`;
+gsap.to(value,{number:target,duration:target>1000?2.2:1.7,ease:"power2.out",scrollTrigger:{trigger:counter,start:"top 88%",once:true},onUpdate:()=>{counter.textContent=`${Math.round(value.number).toLocaleString()}${suffix}`;}});});
+ScrollTrigger.create({start:"top -80",onUpdate:self=>{const nav=document.querySelector("nav");nav.style.padding=self.scroll()>80?"11px 6%":"18px 6%";nav.style.boxShadow=self.scroll()>80?"0 8px 30px rgba(80,0,0,.2)":"none";}});
+</script>
+</body>
+</html>
